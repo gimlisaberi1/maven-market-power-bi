@@ -134,6 +134,32 @@ IF ( [Return Rate] > 1.1 * [Company Return Rate], 1, 0 )
 - Blank `recyclable` and `low_fat` values are treated as "no".
 - This is course data, so the findings describe the dataset and not a real company.
 
+## Dataset
+
+This report uses the Maven Market course dataset from [Maven Analytics Data Playground](https://mavenanalytics.io/data-playground). Download the Maven Market files from the original provider or a licensed copy you already have. Check the source's terms before redistributing data.
+
+The source CSVs are excluded from this repository. The PBIX may contain an imported copy of the data.
+
+### Refresh the report
+
+1. Download and extract the CSV files into a local folder.
+2. Open `Maven Market Final.pbix` in Power BI Desktop.
+3. Select **Transform data** and update the **Source** step in each query to point to the matching local CSV file. You can also use **Data source settings** to change file paths where available.
+4. Select **Close & Apply**, then **Refresh**.
+
+The expected files are
+
+```text
+MavenMarket_Calendar.csv
+MavenMarket_Customers.csv
+MavenMarket_Products.csv
+MavenMarket_Regions.csv
+MavenMarket_Returns_1997-1998.csv
+MavenMarket_Stores.csv
+MavenMarket_Transactions_1997.csv
+MavenMarket_Transactions_1998.csv
+```
+
 ## Reproducing the figures
 
 `checks.py` recalculates the findings from the CSV files with Python and pandas:
